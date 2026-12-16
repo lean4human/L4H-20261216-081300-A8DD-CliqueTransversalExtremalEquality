@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3cb1e29f6cf53aa93b2d7cfd0acb656391041d289bb365e6823a1b15bb7004f5",
-      "source": {
-        "revision": "8f97ac90a7cf4099ed16fa0f13781d6e252b3682",
-        "path": "README.md",
-        "sha256": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e",
-        "authors": [
-          "Paul Erdős",
-          "Tibor Gallai"
-        ],
-        "locator": "Erdős (1988), printed p. 82, PDF p. 2, Problem 3, first paragraph.",
-        "prior_credit": "Erdős credits Tibor Gallai as co-proposer and explains that complements of maximum independent sets give the sharp triangle-free benchmark. Erdős, Gallai and Zsolt Tuza authored the 1992 restatement. Joret, Micek, Reed and Smid give the clique-colouring bound underlying an asymptotic transversal bound. The Trureturing research record and Veljjanoski’s write-up address finite orders."
-      },
       "reading": {
         "en": {
           "statement": "In a finite simple graph $G$, a clique transversal is a set of vertices meeting every inclusion-maximal clique of size at least two. Let $\\tau(G)$ be its minimum size, and let $\\alpha(G)$ be the maximum size of an independent vertex set.\n\nFor each nonnegative integer $n$, let $h(n)$ be the least integer $b$ such that every $n$-vertex graph has a clique transversal of size at most $b$. Let $H(n)$ be the greatest integer $k$ such that every triangle-free $n$-vertex graph has an independent set of size at least $k$. Equivalently, $h(n)$ is the maximum of $\\tau(G)$ over all $n$-vertex graphs, and $H(n)$ is the minimum of $\\alpha(G)$ over all triangle-free $n$-vertex graphs.\n\nErdős and Gallai conjectured that for every $n$,\n$$h(n)=n-H(n).$$\n\nIn a triangle-free graph the clique transversals are exactly the vertex covers, so $\\tau(G)=n-\\alpha(G)$ and an extremal triangle-free graph attains $n-H(n)$. Thus the conjecture asks whether $\\tau(G)\\le n-H(n)$ for every $n$-vertex graph $G$. The original paragraph also considers the restriction to $K_4$-free graphs, where a transversal must meet every triangle and every edge contained in no triangle.",
@@ -36,7 +23,44 @@
           "title": "Erdős–Gallai 团横截猜想（Erdős 第 151 题）",
           "value": "解答将确定在每一个顶点数下，团横截数最大的图能否取为三角形禁图。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 时空图给出 h=H=0。n=1 时 h=0、H=1。孤立点不产生横截义务，禁四点团图仍须击中不在三角形中的边。",
+        "correspondence": {
+          "conclusion": "每一阶的 h 和 H 之和等于 n。三角形禁图中极大团恰为边，取补得 τ(G)=n−α(G)，因此有达到 n−H(n) 的同阶图。",
+          "correspondence": "独立集可向下取子集，因此恰有 k 点等价于至少有 k 点的存在断言。H 至多为 n，故 Lean 的加法等式和冻结双语稿的减法等式等价。",
+          "definitions": "团横截击中每个至少两点的包含极大团。h 是所有同阶图的最小统一横截预算，H 是三角形禁图的最大统一独立数保证。",
+          "hypotheses": "图为有限简单图。固定顶点数后可重标号为 Fin n。CliqueFree 3 约束 H 所遍历的图。",
+          "reviewer": "site-review-Qcmh5f3DePzs3JpbfSUDrrkcJVBd67R_q2SB_fWIAsY",
+          "scope": "第 3 问首段的任意图猜想为本题目标，禁四点团限制写在题面中。1992 年合著的卷页和作者已核对，第 1 问的重述关系由 Erdős Problems 第 151 题索引交叉支持，印刷第 280 页缺原页直证。Joret 等人的推论 2 给出渐近横截上界。Trureturing 记录报告至多 28 点，Veljjanoski 报告至多 22 点的计算及至多 39 点的书面证明主张，后者的 Case C 也给出每边最多处于两个三角形的图类结论。这些引文保留为相关进展。",
+          "source_statement": "Erdős (1988), Problems and results in combinatorial analysis and graph theory, printed p. 82, PDF p. 2, Problem 3, first paragraph. https://users.renyi.hu/~p_erdos/1988-27.pdf#page=2"
+        },
+        "dependencies": "复用 Mathlib 的 SimpleGraph、IsClique、CliqueFree、IsNIndepSet 及序极值定义。已静态核对固定 Lean 源码，elaboration 和准入由站点及题仓 CI 验收。",
+        "domains": "在同一 Fin n 上量化简单图及有限点集，n、预算和保证用自然数。两个极值的图类在每阶均含无边图。",
+        "evidence": {
+          "audit_sha256": "ffcf5d9e0c69a233270c40ead7c4fde867baffeee00d2645c3db24278bcf606c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d35e7b21750f14e9b263b9509cd8dc4b01d52e89dee3265d2b69856357c1760"
+        },
+        "nonvacuity": "全体顶点给出可行预算 n，空独立集给出保证零，且 H 受 n 约束。三角形禁图的极值图存在，等号的另一方向要求给任意图构造相应上界。",
+        "preparer": "site-publication-8f97ac90a7cf4099ed16fa0f13781d6e252b3682",
+        "reviewer": "site-review-Qcmh5f3DePzs3JpbfSUDrrkcJVBd67R_q2SB_fWIAsY",
+        "source_sha256": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e",
+        "target_digest": "3cb1e29f6cf53aa93b2d7cfd0acb656391041d289bb365e6823a1b15bb7004f5"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Tibor Gallai"
+        ],
+        "locator": "Erdős (1988), printed p. 82, PDF p. 2, Problem 3, first paragraph.",
+        "path": "README.md",
+        "prior_credit": "Erdős credits Tibor Gallai as co-proposer and explains that complements of maximum independent sets give the sharp triangle-free benchmark. Erdős, Gallai and Zsolt Tuza authored the 1992 restatement. Joret, Micek, Reed and Smid give the clique-colouring bound underlying an asymptotic transversal bound. The Trureturing research record and Veljjanoski’s write-up address finite orders.",
+        "revision": "8f97ac90a7cf4099ed16fa0f13781d6e252b3682",
+        "sha256": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e"
+      },
+      "state": "ready",
+      "target_digest": "3cb1e29f6cf53aa93b2d7cfd0acb656391041d289bb365e6823a1b15bb7004f5"
     }
   }
 }
