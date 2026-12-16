@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-081300-A8DD-CliqueTransversalExtremalEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3cb1e29f6cf53aa93b2d7cfd0acb656391041d289bb365e6823a1b15bb7004f5",
+      "source": {
+        "revision": "aff48b1fa37854b18028fbbf0829a98c18c09d47",
+        "path": "README.md",
+        "sha256": "68bbc15d879e0c935c518e07e8d2b4c8ee6e57ea654ba6f7a3e665a35c80fccd",
+        "authors": [
+          "Paul Erdős",
+          "Tibor Gallai"
+        ],
+        "locator": "Erdős (1988), printed p. 82, PDF p. 2, Problem 3, first paragraph.",
+        "prior_credit": "Erdős credits Tibor Gallai as co-proposer and explains that complements of maximum independent sets give the sharp triangle-free benchmark. Erdős, Gallai and Zsolt Tuza authored the 1992 restatement. Joret, Micek, Reed and Smid give the clique-colouring bound underlying an asymptotic transversal bound. The Trureturing research record and Veljjanoski’s write-up address finite orders."
+      },
+      "reading": {
+        "en": {
+          "statement": "In a finite simple graph $G$, a clique transversal is a set of vertices meeting every inclusion-maximal clique of size at least two. Let $\\tau(G)$ be its minimum size, and let $\\alpha(G)$ be the maximum size of an independent vertex set.\n\nFor each nonnegative integer $n$, let $h(n)$ be the least integer $b$ such that every $n$-vertex graph has a clique transversal of size at most $b$. Let $H(n)$ be the greatest integer $k$ such that every triangle-free $n$-vertex graph has an independent set of size at least $k$. Equivalently, $h(n)$ is the maximum of $\\tau(G)$ over all $n$-vertex graphs, and $H(n)$ is the minimum of $\\alpha(G)$ over all triangle-free $n$-vertex graphs.\n\nErdős and Gallai conjectured that for every $n$,\n$$h(n)=n-H(n).$$\n\nIn a triangle-free graph the clique transversals are exactly the vertex covers, so $\\tau(G)=n-\\alpha(G)$ and an extremal triangle-free graph attains $n-H(n)$. Thus the conjecture asks whether $\\tau(G)\\le n-H(n)$ for every $n$-vertex graph $G$. The original paragraph also considers the restriction to $K_4$-free graphs, where a transversal must meet every triangle and every edge contained in no triangle.",
+          "title": "Erdős–Gallai conjecture on clique transversals (Erdős Problem 151)",
+          "value": "An answer determines whether, for every graph order, a triangle-free graph attains the largest clique-transversal number among all graphs of that order."
+        },
+        "zh": {
+          "statement": "在有限简单图 $G$ 中，团横截是一个点集，与每个至少含两个顶点的包含极大团相交。记团横截的最小大小为 $\\tau(G)$，独立点集的最大大小为 $\\alpha(G)$。\n\n对每个非负整数 $n$，令 $h(n)$ 为满足下列条件的最小整数 $b$：每张 $n$ 阶图都有大小至多为 $b$ 的团横截。令 $H(n)$ 为满足下列条件的最大整数 $k$：每张 $n$ 阶三角形禁图都有大小至少为 $k$ 的独立点集。等价地，$h(n)$ 是所有 $n$ 阶图的 $\\tau(G)$ 的最大值，$H(n)$ 是所有 $n$ 阶三角形禁图的 $\\alpha(G)$ 的最小值。\n\nErdős 与 Gallai 猜想，对每个 $n$ 都有\n$$h(n)=n-H(n).$$\n\n在三角形禁图中，团横截恰为点覆盖，因此 $\\tau(G)=n-\\alpha(G)$，并且存在一张三角形禁图使团横截数达到 $n-H(n)$。所以该猜想等价于问每张 $n$ 阶图 $G$ 是否都满足 $\\tau(G)\\le n-H(n)$。原文还讨论了 $K_4$ 禁图的限制情形，此时团横截须击中每个三角形以及每条不属于任何三角形的边。",
+          "title": "Erdős–Gallai 团横截猜想（Erdős 第 151 题）",
+          "value": "解答将确定在每一个顶点数下，团横截数最大的图能否取为三角形禁图。"
+        }
+      }
+    }
+  }
 }
