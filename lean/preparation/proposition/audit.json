@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "无边图可取空横截，单条边须选其端点。三角形是唯一极大团，选任一顶点即够。",
+      "clause": "clique-transversal",
+      "conclusion": "存在同属 C 和 T 的顶点正是两个点集相交，T 可用一个顶点击中多个极大团。",
+      "definitions": "IsClique 检查两两相邻。每个含 C 的团 D 都等于 C，恰好刻画包含极大。",
+      "dependencies": "使用 Mathlib 的 SimpleGraph、Finset 包含和 IsClique。有限点域允许用 Finset 表示全部候选团。",
+      "hypotheses": "只有至少含两个点的 C 才须相交。原页在三角形禁图中把所需击中的团解释为边，支持排除单点。",
+      "nonvacuity": "只要有限图含一条边，该边便可扩张到至少两点的极大团，此时空点集无法满足横截条件。",
+      "quantifiers": "对固定的 G 和 T 遍历全部有限点集 C。极大性检查也对同一顶点域上的所有 D 量化。",
+      "scope_and_credit": "对应 Erdős 1988 年第 82 页第 3 问首段。禁四点团时，所击中的极大团恰为三角形和不在三角形内的边。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在零阶或一阶图中，空点集已经是横截，最小统一预算 h 为零。",
+      "clause": "transversal-extremum",
+      "conclusion": "每张图都有大小至多为 b 的横截。固定 n 时，所有这些图的最小横截大小的最大值就是 h(n)。",
+      "definitions": "UniformTransversalBound n b 定义统一预算的可行性。顶层 IsLeast 从所有可行预算中取最小值。",
+      "dependencies": "共享 IsCliqueTransversal 的极大团约定。Finset.card 计算顶点数，IsLeast 同时要求可行和最小。",
+      "hypotheses": "图只受有限、简单和阶数限制。任意有限 n 阶图都可重标号到 Fin n。",
+      "nonvacuity": "每阶都有无边图，且全体顶点始终给出大小 n 的横截，因此可行预算集合非空。",
+      "quantifiers": "对每张 Fin n 上的简单图要求存在该图自己的横截。预算 b 跨图统一，横截 T 可随图变化。",
+      "scope_and_credit": "对应原页定义 h(n) 的首句，覆盖所有 n 阶图。原段另述的平方根估计属于背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶图的唯一独立集为空，故 H(0)=0。一阶图可选唯一顶点，故 H(1)=1。",
+      "clause": "independence-extremum",
+      "conclusion": "IsGreatest 选取最大统一保证 H。固定阶的三角形禁图有限，故 H 等于该类图最小的独立数。",
+      "definitions": "CliqueFree 3 排除三点团。IsNIndepSet k I 要求 I 两两不相邻且恰有 k 个顶点。",
+      "dependencies": "Mathlib 的 IsNIndepSet 给出独立性及确切基数。向下闭合来自独立集的子集仍独立。",
+      "hypotheses": "三角形禁图假设只施加在独立数保证的一侧。大小至少为 k 的独立集总可取 k 点子集。",
+      "nonvacuity": "每阶的无边图都属于三角形禁图类。零恒为保证，且任何图的独立集大小都不超过 n。",
+      "quantifiers": "对固定的 n 与 k 遍历所有 Fin n 上的三角形禁图，允许每张图选自己的独立集 I。",
+      "scope_and_credit": "以现代索引的 H(n) 记原页三角形禁图门槛，对应原文中使独立数至少为 n 减预算的最小预算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时两个极值均为零，n=1 时 h=0 且 H=1。两阶都满足加法等式。",
+      "clause": "all-orders-equality",
+      "conclusion": "由于 H 至多为 n，h 加 H 等于 n 与稿中 h 等于 n 减 H 等价。三角形禁图的极值例自动给出下界。",
+      "definitions": "IsLeast 和 IsGreatest 各自要求极值可达并给出顺序方向，保证两个见证由其可行集合唯一确定。",
+      "dependencies": "目标依赖两个已定义的统一界。点覆盖与独立集取补提供三角形禁图的等号依据。",
+      "hypotheses": "在所有有限阶使用同一个 n，三角形禁图子类只用于定义 H。等号适用于任意有限简单图所定的 h。",
+      "nonvacuity": "两个极值本身对每一阶都存在。等式要求证明任意图的统一上界，若有某阶图超过该上界即给出否证。",
+      "quantifiers": "外层遍历自然数 n。每阶的 h 和 H 同时由两个极值条件确定，再要求它们的和等于这一阶。",
+      "scope_and_credit": "Erdős 与 Gallai 在印刷第 82 页提出任意图猜想。有限阶的计算及证明主张都只提供各自范围内的进展。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全无边图的横截数为零，独立数为 n。极值 H 则要在全部同阶三角形禁图中取最小独立数。",
+      "clause": "empty-graph-and-isolates",
+      "conclusion": "空图可用空横截且只能取空独立集，故两个极值为零。孤立点不要求放进横截。",
+      "definitions": "横截谓词的 C.card 至少为二，孤立点只能形成单点团，无法出现在须击中的团中。",
+      "dependencies": "只使用 Fin 0 的空域、简单图的无环约束及空 Finset 的基数为零。",
+      "hypotheses": "Fin 0 给出空顶点域，定义不要求有顶点或边。SimpleGraph 仍可用于这个顶点域。",
+      "nonvacuity": "空顶点域仍有空图实例。此实例排除所有正的独立集大小作为零阶统一保证。",
+      "quantifiers": "整条目标用自然数 n 且无正性前提，故 n=0 与含孤点的有限图都包含在量词内。",
+      "scope_and_credit": "空图是原文有限阶陈述的自然边界扩张。在 n=0 时，两侧极值均由冻结定义直接确定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d35e7b21750f14e9b263b9509cd8dc4b01d52e89dee3265d2b69856357c1760",
+  "repository": "lean4human/L4H-20261216-081300-A8DD-CliqueTransversalExtremalEquality",
+  "reviewer_operation": "site-review-Qcmh5f3DePzs3JpbfSUDrrkcJVBd67R_q2SB_fWIAsY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核对 Erdős 1988 年印刷第 82 页第 3 问首段。作者将问题归给自己和 Gallai，并明确以三角形禁图的边及最大独立集的补集解释下界。对任意阶 n，以 b 表示三角形禁图一侧的预算，所有该类图都有至少 n−b 个独立顶点的最小 b 即 n−H(n)。因此全图统一预算的等号完整表达所录原问。首段末尾的禁四点团限制已在题面交代，紧接的弦图段落另述已证明的结果。",
+  "source_digest": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In a finite simple graph $G$, a clique transversal is a set of vertices meeting every inclusion-maximal clique of size at least two.",
+      "id": "clique-transversal",
+      "lean_fragment": "def Erdos151.IsCliqueTransversal {n : ℕ}\n    (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) : Prop :=\n  ∀ C : Finset (Fin n), 2 ≤ C.card →\n    G.IsClique (C : Set (Fin n)) →\n    (∀ D : Finset (Fin n), C ⊆ D → G.IsClique (D : Set (Fin n)) → D = C) →\n    ∃ v ∈ C, v ∈ T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $h(n)$ be the least integer $b$ such that every $n$-vertex graph has a clique transversal of size at most $b$.",
+      "id": "transversal-extremum",
+      "lean_fragment": "def Erdos151.UniformTransversalBound (n b : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin n), ∃ T : Finset (Fin n),\n    T.card ≤ b ∧ Erdos151.IsCliqueTransversal G T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H(n)$ be the greatest integer $k$ such that every triangle-free $n$-vertex graph has an independent set of size at least $k$.",
+      "id": "independence-extremum",
+      "lean_fragment": "def Erdos151.UniformIndependenceGuarantee (n k : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 →\n    ∃ I : Finset (Fin n), G.IsNIndepSet k I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős and Gallai conjectured that for every $n$,\n$$h(n)=n-H(n).$$",
+      "id": "all-orders-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ h H : ℕ,\n    IsLeast {b : ℕ | Erdos151.UniformTransversalBound n b} h ∧\n    IsGreatest {k : ℕ | Erdos151.UniformIndependenceGuarantee n k} H ∧\n    h + H = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quantifier over $G$ includes graphs with isolated vertices and the empty graph at $n=0$. Isolated vertices impose no transversal requirement.",
+      "id": "empty-graph-and-isolates",
+      "lean_fragment": "def Erdos151.IsCliqueTransversal {n : ℕ}\n    (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) : Prop :=\n  ∀ C : Finset (Fin n), 2 ≤ C.card →\n    G.IsClique (C : Set (Fin n)) →\n    (∀ D : Finset (Fin n), C ⊆ D → G.IsClique (D : Set (Fin n)) → D = C) →\n    ∃ v ∈ C, v ∈ T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f97ac90a7cf4099ed16fa0f13781d6e252b3682",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition represents the two extremal quantities as the least uniform transversal budget and the greatest uniform independence guarantee. It compares them at every finite order and includes graphs with isolated vertices and the empty graph.",
+      "credit": "Paul Erdős credited himself and Tibor Gallai in Problem 3 on printed page 82 of his 1988 paper. Erdős Problems 151 identifies Problem 1 in the 1992 paper by Erdős, Gallai and Zsolt Tuza as a later restatement.",
+      "motivation": "Triangle-free graphs turn clique transversals into vertex covers. The question asks whether a triangle-free graph of each order already attains the largest transversal number among all graphs of that order.",
+      "statement": "In a finite simple graph $G$, a clique transversal is a set of vertices meeting every inclusion-maximal clique of size at least two. Let $\\tau(G)$ be its minimum size, and let $\\alpha(G)$ be the maximum size of an independent vertex set.\n\nFor each nonnegative integer $n$, let $h(n)$ be the least integer $b$ such that every $n$-vertex graph has a clique transversal of size at most $b$. Let $H(n)$ be the greatest integer $k$ such that every triangle-free $n$-vertex graph has an independent set of size at least $k$. Equivalently, $h(n)$ is the maximum of $\\tau(G)$ over all $n$-vertex graphs, and $H(n)$ is the minimum of $\\alpha(G)$ over all triangle-free $n$-vertex graphs.\n\nErdős and Gallai conjectured that for every $n$,\n$$h(n)=n-H(n).$$\n\nIn a triangle-free graph the clique transversals are exactly the vertex covers, so $\\tau(G)=n-\\alpha(G)$ and an extremal triangle-free graph attains $n-H(n)$. Thus the conjecture asks whether $\\tau(G)\\le n-H(n)$ for every $n$-vertex graph $G$. The original paragraph also considers the restriction to $K_4$-free graphs, where a transversal must meet every triangle and every edge contained in no triangle.",
+      "title": "Erdős–Gallai conjecture on clique transversals (Erdős Problem 151)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题分别取最小统一横截预算与最大统一独立数保证，对每一有限阶比较两者，并覆盖含孤点的图与空图。",
+      "credit": "Paul Erdős 在 1988 年论文印刷第 82 页第 3 问将猜想归功于自己和 Tibor Gallai。Erdős Problems 第 151 题将 Erdős、Gallai 与 Zsolt Tuza 的 1992 年合著第 1 问列为后续重述。",
+      "motivation": "三角形禁图的团横截恰为点覆盖。原问考察在每个顶点数下，团横截数最大的图能否取为三角形禁图。",
+      "statement": "在有限简单图 $G$ 中，团横截是一个点集，与每个至少含两个顶点的包含极大团相交。记团横截的最小大小为 $\\tau(G)$，独立点集的最大大小为 $\\alpha(G)$。\n\n对每个非负整数 $n$，令 $h(n)$ 为满足下列条件的最小整数 $b$：每张 $n$ 阶图都有大小至多为 $b$ 的团横截。令 $H(n)$ 为满足下列条件的最大整数 $k$：每张 $n$ 阶三角形禁图都有大小至少为 $k$ 的独立点集。等价地，$h(n)$ 是所有 $n$ 阶图的 $\\tau(G)$ 的最大值，$H(n)$ 是所有 $n$ 阶三角形禁图的 $\\alpha(G)$ 的最小值。\n\nErdős 与 Gallai 猜想，对每个 $n$ 都有\n$$h(n)=n-H(n).$$\n\n在三角形禁图中，团横截恰为点覆盖，因此 $\\tau(G)=n-\\alpha(G)$，并且存在一张三角形禁图使团横截数达到 $n-H(n)$。所以该猜想等价于问每张 $n$ 阶图 $G$ 是否都满足 $\\tau(G)\\le n-H(n)$。原文还讨论了 $K_4$ 禁图的限制情形，此时团横截须击中每个三角形以及每条不属于任何三角形的边。",
+      "title": "Erdős–Gallai 团横截猜想（Erdős 第 151 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-081300-A8DD-CliqueTransversalExtremalEquality",
+  "review_scope": {
+    "boundary_cases": "n=0 时空图给出 h=H=0。n=1 时 h=0、H=1。孤立点不产生横截义务，禁四点团图仍须击中不在三角形中的边。",
+    "correspondence": {
+      "conclusion": "每一阶的 h 和 H 之和等于 n。三角形禁图中极大团恰为边，取补得 τ(G)=n−α(G)，因此有达到 n−H(n) 的同阶图。",
+      "correspondence": "独立集可向下取子集，因此恰有 k 点等价于至少有 k 点的存在断言。H 至多为 n，故 Lean 的加法等式和冻结双语稿的减法等式等价。",
+      "definitions": "团横截击中每个至少两点的包含极大团。h 是所有同阶图的最小统一横截预算，H 是三角形禁图的最大统一独立数保证。",
+      "hypotheses": "图为有限简单图。固定顶点数后可重标号为 Fin n。CliqueFree 3 约束 H 所遍历的图。",
+      "reviewer": "site-review-Qcmh5f3DePzs3JpbfSUDrrkcJVBd67R_q2SB_fWIAsY",
+      "scope": "第 3 问首段的任意图猜想为本题目标，禁四点团限制写在题面中。1992 年合著的卷页和作者已核对，第 1 问的重述关系由 Erdős Problems 第 151 题索引交叉支持，印刷第 280 页缺原页直证。Joret 等人的推论 2 给出渐近横截上界。Trureturing 记录报告至多 28 点，Veljjanoski 报告至多 22 点的计算及至多 39 点的书面证明主张，后者的 Case C 也给出每边最多处于两个三角形的图类结论。这些引文保留为相关进展。",
+      "source_statement": "Erdős (1988), Problems and results in combinatorial analysis and graph theory, printed p. 82, PDF p. 2, Problem 3, first paragraph. https://users.renyi.hu/~p_erdos/1988-27.pdf#page=2"
+    },
+    "dependencies": "复用 Mathlib 的 SimpleGraph、IsClique、CliqueFree、IsNIndepSet 及序极值定义。已静态核对固定 Lean 源码，elaboration 和准入由站点及题仓 CI 验收。",
+    "domains": "在同一 Fin n 上量化简单图及有限点集，n、预算和保证用自然数。两个极值的图类在每阶均含无边图。",
+    "nonvacuity": "全体顶点给出可行预算 n，空独立集给出保证零，且 H 受 n 约束。三角形禁图的极值图存在，等号的另一方向要求给任意图构造相应上界。",
+    "preparer": "site-publication-8f97ac90a7cf4099ed16fa0f13781d6e252b3682",
+    "reviewer": "site-review-Qcmh5f3DePzs3JpbfSUDrrkcJVBd67R_q2SB_fWIAsY",
+    "source_sha256": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e",
+    "target_digest": "3cb1e29f6cf53aa93b2d7cfd0acb656391041d289bb365e6823a1b15bb7004f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Tibor Gallai"
+    ],
+    "locator": "Erdős (1988), printed p. 82, PDF p. 2, Problem 3, first paragraph.",
+    "path": "README.md",
+    "prior_credit": "Erdős credits Tibor Gallai as co-proposer and explains that complements of maximum independent sets give the sharp triangle-free benchmark. Erdős, Gallai and Zsolt Tuza authored the 1992 restatement. Joret, Micek, Reed and Smid give the clique-colouring bound underlying an asymptotic transversal bound. The Trureturing research record and Veljjanoski’s write-up address finite orders.",
+    "revision": "8f97ac90a7cf4099ed16fa0f13781d6e252b3682",
+    "sha256": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e"
+  },
+  "source_digest": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e",
+  "sources": {
+    "README.md": {
+      "sha256": "5c6db34e9c07c9658d995d2b5d7d69d39c2b96b40e42e8377a5e765ea1d30d6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A transversal meets each inclusion-maximal clique with at least two vertices. -/\ndef Erdos151.IsCliqueTransversal {n : ℕ}\n    (G : SimpleGraph (Fin n)) (T : Finset (Fin n)) : Prop :=\n  ∀ C : Finset (Fin n), 2 ≤ C.card →\n    G.IsClique (C : Set (Fin n)) →\n    (∀ D : Finset (Fin n), C ⊆ D → G.IsClique (D : Set (Fin n)) → D = C) →\n    ∃ v ∈ C, v ∈ T\n\n/-- A uniform upper bound on transversal size for graphs of order n. -/\ndef Erdos151.UniformTransversalBound (n b : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin n), ∃ T : Finset (Fin n),\n    T.card ≤ b ∧ Erdos151.IsCliqueTransversal G T\n\n/-- A uniform lower bound on independence number for triangle-free graphs of order n. -/\ndef Erdos151.UniformIndependenceGuarantee (n k : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 →\n    ∃ I : Finset (Fin n), G.IsNIndepSet k I\n\n/-- Erdős and Gallai's conjecture, recorded in Erdős (1988), p. 82, Problem 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ h H : ℕ,\n    IsLeast {b : ℕ | Erdos151.UniformTransversalBound n b} h ∧\n    IsGreatest {k : ℕ | Erdos151.UniformIndependenceGuarantee n k} H ∧\n    h + H = n\n",
+    "state": "preparing",
+    "target_digest": "3cb1e29f6cf53aa93b2d7cfd0acb656391041d289bb365e6823a1b15bb7004f5"
+  },
+  "target_id": "proposition"
+}
